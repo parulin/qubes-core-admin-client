@@ -23,6 +23,9 @@ import sys
 import subprocess
 sys.path.insert(0, os.path.abspath('..'))
 
+DOC_LANGUAGE_CODE = os.environ.get('READTHEDOCS_LANGUAGE', 'en')
+DOC_VERSION = os.environ.get('READTHEDOCS_VERSION', 'stable')
+
 # -- General configuration ------------------------------------------------
 
 # If your documentation needs a minimal Sphinx version, state it here.
@@ -46,6 +49,8 @@ try:
     extensions.append('qubesadmin.tools.dochelpers')
 except ImportError:
     pass
+
+manpages_url = f"https://doc.qubes-os.org/projects/core-admin-client/{DOC_LANGUAGE_CODE}/{DOC_VERSION}/manpages/{{page}}.html"
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
